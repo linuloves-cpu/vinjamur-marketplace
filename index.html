@@ -2,245 +2,200 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinjamur Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102f29">
+<title>Vinjamur — Your Local Marketplace</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+:root{
+ --forest:#123b32;--forest2:#1b5948;--mint:#e7f2eb;--cream:#faf8f2;
+ --gold:#d6a84f;--ink:#1d2925;--muted:#7b8780;--line:#e9ece7;
+ --white:#fff;--shadow:0 10px 30px rgba(18,59,50,.09);--radius:20px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#202b38}
-header{background:#123d32;color:white;padding:22px 16px}
-header h1{margin:0;font-size:24px}
-header p{margin:8px 0 0}
-main{padding:16px;max-width:960px;margin:auto}
-h2{font-size:19px;margin:0 0 12px}
-section{margin:22px 0}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin:7px 0}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 0 10px}
-.categories button{white-space:nowrap;border:0;background:white;padding:11px 13px;border-radius:10px}
-.categories button.active{background:#146b4d;color:white}
-.products,.shops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product,.shop{background:white;padding:13px;border-radius:13px;box-shadow:0 2px 8px #ddd}
-.emoji{font-size:32px}
-.product h3,.shop h3{font-size:16px;margin:7px 0}
-.price{font-weight:bold;color:#13734b}
-.small{font-size:12px;color:#667}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f2f5f1;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+button,input{font:inherit}
 button{cursor:pointer}
-.add,.primary{background:#146b4d;color:white;border:0;border-radius:8px;padding:12px;width:100%;margin-top:8px}
-.panel{background:white;padding:16px;border-radius:13px;margin:22px 0}
-.cart-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:10px 0}
-.qty{display:flex;align-items:center;gap:7px}
-.qty button,.remove{border:0;border-radius:6px;padding:7px 10px;background:#e8efeb}
-.remove{color:#a22;background:#fff0f0}
-footer{text-align:center;padding:25px;color:#667}
-.note{background:#fff8e5;padding:10px;border-radius:8px;font-size:13px}
-@media(min-width:700px){.products,.shops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--cream);position:relative;box-shadow:0 0 50px #142e2410;padding-bottom:92px}
+.top{background:var(--forest);color:white;padding:20px 20px 25px;border-radius:0 0 27px 27px}
+.topline{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{height:42px;width:42px;border-radius:14px;background:#f1d99f;color:var(--forest);display:grid;place-items:center;font-size:22px}
+.brandname{font-weight:800;letter-spacing:.5px;font-size:17px}
+.tagline{font-size:10px;color:#c5d9ce;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.location{display:flex;align-items:center;gap:5px;font-size:12px;color:#d9e8df;background:#ffffff14;padding:8px 10px;border-radius:30px}
+.welcome{margin-top:25px}
+.welcome .eyebrow{font-size:11px;color:#e7c778;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.welcome h1{font-family:'Playfair Display',Georgia,serif;font-size:29px;line-height:1.15;margin:8px 0 7px;max-width:330px}
+.welcome p{margin:0;color:#d2e0d8;font-size:13px}
+.searchbox{display:flex;align-items:center;gap:10px;background:white;border-radius:15px;padding:0 14px;margin-top:20px;box-shadow:0 8px 24px #061d171f}
+.searchbox input{border:0;outline:0;width:100%;padding:15px 0;color:var(--ink);font-size:14px;background:transparent}
+.searchbox svg{color:#687b70;flex:none}
+.content{padding:21px 17px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:3px 2px 13px}
+.sectionhead h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.3px}
+.sectionhead span{font-size:11px;color:var(--forest2);font-weight:700}
+.categorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.cat{border:0;background:transparent;padding:0;text-align:center;color:var(--ink)}
+.caticon{height:57px;width:57px;border-radius:19px;background:white;box-shadow:0 4px 14px #1b49300c;display:grid;place-items:center;margin:0 auto 7px;color:var(--forest2);font-size:25px;border:1px solid #edf0e9;transition:.18s}
+.cat.active .caticon,.cat:focus .caticon{background:var(--forest);color:white;transform:translateY(-2px)}
+.cat label{font-size:10px;font-weight:700;display:block;line-height:1.2}
+.promo{margin:23px 0;background:linear-gradient(120deg,#e8d4a7,#f6edda);border-radius:20px;padding:17px 17px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.promo:after{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:#ffffff55;right:55px;top:-70px}
+.promo small{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#765b2a;font-weight:800}
+.promo h3{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:5px 0;color:#3d3525}
+.promo p{font-size:11px;margin:0;color:#685b42}
+.promo .foodart{font-size:54px;z-index:1}
+.shoplist{display:flex;gap:12px;overflow-x:auto;padding:1px 1px 9px;scrollbar-width:none}
+.shoplist::-webkit-scrollbar{display:none}
+.shopcard{min-width:220px;background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 5px 16px #193c2c08}
+.shoprow{display:flex;align-items:center;gap:11px}
+.shopavatar{height:52px;width:52px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:27px}
+.shopcard h3{font-size:13px;margin:0 0 4px}
+.shopmeta{font-size:10px;color:var(--muted)}
+.rating{color:#a8791e;font-size:11px;font-weight:800;margin-top:6px}
+.shopfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #f0f1ed;font-size:10px;color:var(--muted)}
+.pill{background:#e8f3ec;color:#216044;border-radius:30px;padding:5px 8px;font-weight:700}
+.productgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;padding:11px;box-shadow:0 5px 15px #193c2c07}
+.productpic{height:112px;border-radius:13px;background:linear-gradient(145deg,#f5eee1,#e6f0e8);display:grid;place-items:center;font-size:49px;position:relative}
+.productpic .heart{position:absolute;right:8px;top:8px;border:0;background:#ffffffd9;border-radius:50%;width:27px;height:27px;color:#a36b63}
+.product h3{font-size:13px;margin:10px 0 3px}
+.product .shopname{font-size:10px;color:var(--muted)}
+.productbottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-size:15px;font-weight:800;color:var(--forest)}
+.add{height:31px;width:34px;border:0;border-radius:10px;background:var(--forest);color:white;font-size:20px;line-height:1}
+.ratingline{font-size:10px;color:#9a762c;margin-top:5px}
+.empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:20px;text-align:center;background:white;border-radius:15px}
+.info{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:22px}
+.info h3{font-size:14px;margin:0 0 8px}
+.info p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.navbtn{border:0;background:transparent;color:#87918b;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:700;min-width:58px}
+.navbtn.active{color:var(--forest)}
+.navbtn svg{width:20px;height:20px}
+.cartbadge{background:#d6a84f;color:#1d2925;border-radius:20px;padding:1px 5px;font-size:9px;margin-left:3px}
+.modalback{display:none;position:fixed;inset:0;background:#071b16a6;z-index:10;align-items:end;justify-content:center}
+.modalback.show{display:flex}
+.modal{background:var(--cream);width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px}
+.modalhead{display:flex;justify-content:space-between;align-items:center}
+.modalhead h2{font-size:19px;margin:0}
+.close{border:0;background:#e9eee8;border-radius:50%;height:32px;width:32px;font-size:18px}
+.cartline{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{border:0;background:#e8eee8;border-radius:7px;padding:5px 9px}
+.totalrow{display:flex;justify-content:space-between;margin:10px 0;font-size:13px}
+.grand{font-size:17px;font-weight:800;color:var(--forest);border-top:1px solid var(--line);padding-top:12px}
+.checkoutbtn{width:100%;border:0;background:var(--forest);color:white;padding:15px;border-radius:13px;font-weight:800;margin-top:12px}
+@media(min-width:520px){.bottomnav{border-radius:18px 18px 0 0}}
 </style>
 </head>
 <body>
-<header>
-<h1>🏪 VINJAMUR MARKETPLACE</h1>
-<p>మీ ఊరు… మీ షాపులు… మీ చేతుల్లో!</p>
-<p>📍 Vinjamur, Nellore, Andhra Pradesh</p>
-</header>
-<main>
-<section>
-<h2>What do you need today?</h2>
-<input id="search" placeholder="🔍 Search products or shop categories..." oninput="render()">
-<div class="categories" id="categories"></div>
-</section>
+<div class="app">
+ <header class="top">
+  <div class="topline">
+   <div class="brand"><div class="logo">✦</div><div><div class="brandname">VINJAMUR</div><div class="tagline">LOCAL MARKETPLACE</div></div></div>
+   <div class="location">⌖ <span>Vinjamur</span> ▾</div>
+  </div>
+  <div class="welcome">
+   <div class="eyebrow">Your town. Your stores.</div>
+   <h1>Everything local,<br>all in one place.</h1>
+   <p>Discover shops, food & daily essentials near you.</p>
+  </div>
+  <div class="searchbox">
+   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="search" placeholder="Search shops, food and products..." oninput="renderProducts()">
+   <span style="font-size:18px">☷</span>
+  </div>
+ </header>
 
-<section>
-<h2>🏬 Shop categories</h2>
-<p class="small">Choose a category to see its products and participating shops.</p>
-<div class="shops" id="shops"></div>
-</section>
+ <main class="content">
+  <section>
+   <div class="sectionhead"><h2>Explore categories</h2><span>VIEW ALL ↗</span></div>
+   <div class="categorygrid" id="categories"></div>
+  </section>
 
-<section>
-<h2>🛍️ Products</h2>
-<div class="products" id="products"></div>
-</section>
+  <div class="promo">
+   <div><small>Fresh from your neighbourhood</small><h3>Local shopping,<br>made simple.</h3><p>One place for your everyday needs.</p></div>
+   <div class="foodart">🛍️</div>
+  </div>
 
-<section class="panel">
-<h2>🛒 Your Cart: <span id="count">0</span></h2>
-<div id="cart">Your cart is empty.</div>
-<p id="subtotal">Item subtotal: ₹0</p>
-<p id="delivery">Delivery charge: ₹49</p>
-<p id="total"><b>Grand total: ₹49</b></p>
-<button class="primary" onclick="whatsappOrder()">Order on WhatsApp</button>
-<button class="primary" onclick="websiteCheckout()">Website Checkout</button>
-<p class="small">Website checkout is a demo; real online order processing will be connected after backend setup.</p>
-</section>
+  <section>
+   <div class="sectionhead"><h2>Featured local shops</h2><span>MORE ↗</span></div>
+   <div class="shoplist" id="shops"></div>
+  </section>
 
-<section class="panel">
-<h2>🏪 Own a shop in Vinjamur?</h2>
-<p>Apply to list your shop. Your shop will appear only after admin approval.</p>
-<input id="shopName" placeholder="Shop name">
-<input id="owner" placeholder="Owner name">
-<input id="phone" type="tel" placeholder="Mobile number">
-<select id="shopCategory">
-<option value="">Select shop category</option>
-<option>Restaurant / Hotel</option><option>Tiffin Centre</option><option>Provision / Grocery</option>
-<option>Vegetables</option><option>Fruits</option><option>Chicken Shop</option>
-<option>Mutton Shop</option><option>Fish Shop</option><option>Seafood Shop</option>
-<option>Mobile Shop</option><option>Electronic Shop</option><option>Bakery / Sweets</option>
-<option>Fashion Shop</option><option>Medical Shop</option><option>Hardware Shop</option>
-<option>Other</option>
-</select>
-<button class="primary" onclick="apply()">Submit shop application</button>
-<p id="message" class="small"></p>
-</section>
+  <section style="margin-top:22px">
+   <div class="sectionhead"><h2 id="productTitle">Popular near you</h2><span>HANDPICKED</span></div>
+   <div class="productgrid" id="products"></div>
+  </section>
 
-<section class="panel">
-<h2>How it works</h2>
-<p>1. Choose a shop category and browse products.</p>
-<p>2. Add items to your cart and adjust quantities or remove items.</p>
-<p>3. Send your order through WhatsApp.</p>
-<p>4. Our central delivery team will handle delivery after operations are set up.</p>
-<p>5. Every shop must receive admin approval before going live.</p>
-</section>
-</main>
-<footer>VINJAMUR MARKETPLACE<br>Supporting local businesses ❤️</footer>
+  <div class="info">
+   <h3>🚚 Delivery across Vinjamur</h3>
+   <p>Delivery charge: ₹49 per order. Shop availability and final order details will be confirmed before dispatch.</p>
+  </div>
+ </main>
+
+ <nav class="bottomnav">
+  <button class="navbtn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button class="navbtn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</button>
+  <button class="navbtn" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.8h8.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>Cart <span id="cartcount" class="cartbadge">0</span></button>
+  <button class="navbtn" onclick="alert('Your account feature will be connected in the next build.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
+ </nav>
+</div>
+
+<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal">
+  <div class="modalhead"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartitems"></div>
+  <div class="totalrow"><span>Items subtotal</span><b id="subtotal">₹0</b></div>
+  <div class="totalrow"><span>Delivery charge</span><b id="delivery">₹0</b></div>
+  <div class="totalrow grand"><span>Total</span><b id="grandtotal">₹0</b></div>
+  <button class="checkoutbtn" onclick="alert('This is the interface prototype. Real order saving and payment will be connected after backend setup.')">Continue to checkout</button>
+  <p style="font-size:10px;color:#7b8780;line-height:1.5">Checkout is currently a visual prototype. Orders are not yet saved or submitted.</p>
+ </div>
+</div>
 
 <script>
-const shopCategories = [
- ["🍛","Restaurants & Hotels","Restaurant / Hotel"],
- ["🥘","Tiffin Centres","Tiffin Centre"],
- ["🛒","Provision Shops","Provision / Grocery"],
- ["🥬","Vegetable Shops","Vegetables"],
- ["🍎","Fruit Shops","Fruits"],
- ["🐔","Chicken Shops","Chicken Shop"],
- ["🐐","Mutton Shops","Mutton Shop"],
- ["🐟","Fish Shops","Fish Shop"],
- ["🦐","Seafood Shops","Seafood Shop"],
- ["📱","Mobile Shops","Mobile Shop"],
- ["📺","Electronic Shops","Electronic Shop"],
- ["🍰","Bakery & Sweets","Bakery / Sweets"],
- ["👕","Fashion Shops","Fashion Shop"],
- ["💊","Medical Shops","Medical Shop"],
- ["🔧","Hardware Shops","Hardware Shop"]
+const categories=[
+ ["🍛","Food"],["🛒","Grocery"],["🥬","Vegetables"],["🍎","Fruits"],
+ ["🐔","Chicken"],["🐐","Mutton"],["🐟","Fish"],["🦐","Seafood"],
+ ["📱","Mobiles"],["📺","Electronics"],["🍰","Bakery"],["👕","Fashion"],
+ ["💊","Medical"],["🔧","Hardware"],["🛵","Services"],["⋯","More"]
 ];
-
-const items = [
- ["🫓","2 Chapati",50,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
- ["🍗","Chicken Curry",50,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
- ["🍗","Chicken Biryani",150,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
- ["🍛","Meals",100,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
- ["🍛","Andhra Veg Meals",100,"Restaurants & Hotels","Demo listing — awaiting approved shop"],
- ["🍗","Chicken Biryani",130,"Restaurants & Hotels","Demo listing — awaiting approved shop"],
- ["🥘","Idli / Dosa",40,"Tiffin Centres","Demo listing — awaiting approved shop"],
- ["🛒","Daily Groceries",50,"Provision Shops","Demo listing — awaiting approved shop"],
- ["🥬","Fresh Vegetables",40,"Vegetable Shops","Demo listing — awaiting approved shop"],
- ["🍎","Fresh Fruits",60,"Fruit Shops","Demo listing — awaiting approved shop"],
- ["🐔","Fresh Chicken",180,"Chicken Shops","Demo listing — awaiting approved shop"],
- ["🍗","Boneless Chicken",260,"Chicken Shops","Demo listing — awaiting approved shop"],
- ["🐐","Fresh Mutton",750,"Mutton Shops","Demo listing — awaiting approved shop"],
- ["🐟","Fresh Fish",150,"Fish Shops","Demo listing — awaiting approved shop"],
- ["🦐","Fresh Prawns",300,"Seafood Shops","Demo listing — awaiting approved shop"],
- ["📱","Mobile Accessories",99,"Mobile Shops","Demo listing — awaiting approved shop"],
- ["📺","TV & Electronics",0,"Electronic Shops","Contact for price — demo listing"],
- ["🧊","Home Appliances",0,"Electronic Shops","Contact for price — demo listing"],
- ["🍰","Bakery Items",40,"Bakery & Sweets","Demo listing — awaiting approved shop"],
- ["👕","Fashion & Clothes",199,"Fashion Shops","Demo listing — awaiting approved shop"],
- ["💊","Medical Products",0,"Medical Shops","Only approved licensed sellers"],
- ["🔧","Hardware Items",0,"Hardware Shops","Contact for price — demo listing"]
+const products=[
+ {name:"2 Chapati",price:50,shop:"Lavanya's Kitchen",cat:"Food",icon:"🫓",rating:"New"},
+ {name:"Chicken Curry",price:50,shop:"Lavanya's Kitchen",cat:"Food",icon:"🍗",rating:"New"},
+ {name:"Chicken Biryani",price:150,shop:"Lavanya's Kitchen",cat:"Food",icon:"🍛",rating:"New"},
+ {name:"Meals",price:100,shop:"Lavanya's Kitchen",cat:"Food",icon:"🥘",rating:"New"},
+ {name:"Fresh Vegetables",price:40,shop:"Local vegetable shops",cat:"Vegetables",icon:"🥬",rating:"Sample"},
+ {name:"Daily Groceries",price:50,shop:"Local provision shops",cat:"Grocery",icon:"🛒",rating:"Sample"},
+ {name:"Fresh Chicken",price:180,shop:"Chicken shops",cat:"Chicken",icon:"🐔",rating:"Sample"},
+ {name:"Fresh Mutton",price:750,shop:"Mutton shops",cat:"Mutton",icon:"🥩",rating:"Sample"},
+ {name:"Fresh Fish",price:150,shop:"Fish shops",cat:"Fish",icon:"🐟",rating:"Sample"},
+ {name:"Prawns",price:300,shop:"Seafood shops",cat:"Seafood",icon:"🦐",rating:"Sample"},
+ {name:"Mobile Accessories",price:99,shop:"Mobile shops",cat:"Mobiles",icon:"🎧",rating:"Sample"},
+ {name:"Home Electronics",price:0,shop:"Electronic shops",cat:"Electronics",icon:"📺",rating:"Price on request"}
 ];
-
-let selected = "All";
-let cart = [];
-
-document.getElementById("categories").innerHTML =
-  ["All", ...shopCategories.map(c=>c[1])].map(c =>
-    `<button class="${c==="All"?"active":""}" onclick="chooseCategory('${c}',this)">${c}</button>`
-  ).join("");
-
-document.getElementById("shops").innerHTML = `
-  <div class="shop">
-    <div class="emoji">🍲</div>
-    <h3>Lavanya's Kitchen</h3>
-    <p class="small">Homemade Food · Vinjamur</p>
-    <p class="small">⭐ Not rated yet · Customer ratings will appear after verified reviews.</p>
-    <button class="add" onclick="chooseByName('Restaurants & Hotels')">View menu</button>
-  </div>` + shopCategories.map(c => `
-  <div class="shop">
-    <div class="emoji">${c[0]}</div>
-    <h3>${c[1]}</h3>
-    <p class="small">More shop profiles will appear here after owners register and admin approves them.</p>
-    <button class="add" onclick="chooseByName('${c[1]}')">View category</button>
-  </div>`).join("");
-
-function chooseCategory(c,btn){
-  selected=c;
-  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-  if(btn) btn.classList.add("active");
-  else [...document.querySelectorAll(".categories button")].find(b=>b.textContent===c)?.classList.add("active");
-  render();
+let activeCat="All",cart=[];
+const catRoot=document.getElementById("categories");
+catRoot.innerHTML=categories.map(c=>`<button class="cat" onclick="selectCat('${c[1]}',this)"><span class="caticon">${c[0]}</span><label>${c[1]}</label></button>`).join("");
+document.getElementById("shops").innerHTML=`
+ <article class="shopcard"><div class="shoprow"><div class="shopavatar">🍲</div><div><h3>Lavanya's Kitchen</h3><div class="shopmeta">Homemade food · Vinjamur</div><div class="rating">☆ New shop · Not rated yet</div></div></div><div class="shopfoot"><span>4 menu items</span><span class="pill">View menu</span></div></article>
+ <article class="shopcard"><div class="shoprow"><div class="shopavatar">🏪</div><div><h3>Local shops</h3><div class="shopmeta">Groceries & daily needs</div><div class="rating">Shop profiles opening soon</div></div></div><div class="shopfoot"><span>Vinjamur</span><span class="pill">Explore</span></div></article>`;
+function selectCat(cat,el){activeCat=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));el.classList.add("active");document.getElementById("productTitle").textContent=cat==="All"?"Popular near you":cat+" products";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&(`${p.name} ${p.shop} ${p.cat}`).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map((p,i)=>`<article class="product"><div class="productpic">${p.icon}<button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button></div><h3>${p.name}</h3><div class="shopname">${p.shop}</div><div class="ratingline">${p.rating==="New"?"☆ Not rated yet":"☆ Sample listing"}</div><div class="productbottom"><span class="price">${p.price?`₹${p.price}`:"Ask price"}</span><button class="add" onclick="addCart(${products.indexOf(p)})">+</button></div></article>`).join("")||'<div class="empty">No products found. Try another category.</div>';
 }
-function chooseByName(c){chooseCategory(c);document.getElementById("products").scrollIntoView({behavior:"smooth"});}
-function render(){
-  const q=document.getElementById("search").value.toLowerCase();
-  const filtered=items.filter(x=>(selected==="All"||x[3]===selected)&&
-    (x[1].toLowerCase().includes(q)||x[3].toLowerCase().includes(q)));
-  document.getElementById("products").innerHTML=filtered.map((x,i)=>`
-    <div class="product">
-      <div class="emoji">${x[0]}</div><h3>${x[1]}</h3>
-      <p class="price">${x[2]===0?"Contact for price":"₹"+x[2]}</p>
-      <p class="small">${x[3]}<br>${x[4]}</p>
-      <button class="add" onclick="addToCart('${x[1]}',${x[2]})">Add to cart</button>
-    </div>`).join("") || "<p>No products found in this category.</p>";
-  renderCart();
-}
-function addToCart(name,price){
-  if(price===0){alert("Please contact the shop for the price. This is a demo listing.");return;}
-  const existing=cart.find(x=>x.name===name);
-  if(existing) existing.qty++;
-  else cart.push({name,price,qty:1});
-  renderCart();
-}
-function changeQty(name,delta){
-  const item=cart.find(x=>x.name===name);
-  if(!item)return;
-  item.qty+=delta;
-  if(item.qty<=0) cart=cart.filter(x=>x.name!==name);
-  renderCart();
-}
-function removeItem(name){cart=cart.filter(x=>x.name!==name);renderCart();}
-function renderCart(){
-  const count=cart.reduce((s,x)=>s+x.qty,0);
-  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const deliveryCharge=cart.length ? 49 : 0;
-  const total=subtotal+deliveryCharge;
-  document.getElementById("count").textContent=count;
-  document.getElementById("cart").innerHTML=cart.length?cart.map(x=>`
-    <div class="cart-row">
-      <div><b>${x.name}</b><br><span class="small">₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</span></div>
-      <div class="qty"><button onclick="changeQty('${x.name}',-1)">−</button><b>${x.qty}</b><button onclick="changeQty('${x.name}',1)">+</button><button class="remove" onclick="removeItem('${x.name}')">Remove</button></div>
-    </div>`).join(""):"Your cart is empty.";
-  document.getElementById("subtotal").textContent="Item subtotal: ₹"+subtotal;
-  document.getElementById("delivery").textContent="Delivery charge: ₹"+deliveryCharge;
-  document.getElementById("total").innerHTML="<b>Grand total: ₹"+total+"</b>";
-}
-function whatsappOrder(){
-  if(!cart.length){alert("Your cart is empty!");return;}
-  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
-  const deliveryCharge=49;
-  const total=subtotal+deliveryCharge;
-  const details=cart.map(x=>`${x.name} × ${x.qty} — ₹${x.price*x.qty}`).join("\n");
-  const msg=`Hello Vinjamur Marketplace!\nMy order:\n${details}\nItem subtotal: ₹${subtotal}\nDelivery charge: ₹${deliveryCharge}\nGrand total: ₹${total}\nPlease confirm availability and delivery.`;
-  window.open("https://wa.me/919652639028?text="+encodeURIComponent(msg),"_blank");
-}
-function websiteCheckout(){
-  if(!cart.length){alert("Your cart is empty!");return;}
-  alert("Website checkout is a demo for now. Real order saving and online payment need a backend.");
-}
-function apply(){
-  const s=document.getElementById("shopName").value.trim();
-  const o=document.getElementById("owner").value.trim();
-  const p=document.getElementById("phone").value.trim();
-  const c=document.getElementById("shopCategory").value;
-  if(!s||!o||!p||!c){alert("Please fill all fields and choose a shop category.");return;}
-  document.getElementById("message").textContent=
-    "Demo application prepared for "+s+" ("+c+"). Online submission will be enabled after backend setup. Your shop is not live until admin approval.";
-}
-render();
+function addCart(i){const p=products[i];if(!p.price){alert("Please ask the shop for the price.");return;}let item=cart.find(x=>x.name===p.name);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();}
+function updateCart(){document.getElementById("cartcount").textContent=cart.reduce((s,x)=>s+x.qty,0);}
+function openCart(){document.getElementById("cartModal").classList.add("show");const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),fee=cart.length?49:0;document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span><b>${x.name}</b><br>${x.shop} · ₹${x.price} each</span><span class="qty"><button onclick="qty('${x.name}',-1)">−</button>${x.qty}<button onclick="qty('${x.name}',1)">+</button></span></div>`).join(""):"<p style='color:#7b8780;font-size:13px'>Your cart is empty.</p>";document.getElementById("subtotal").textContent="₹"+sub;document.getElementById("delivery").textContent="₹"+fee;document.getElementById("grandtotal").textContent="₹"+(sub+fee);}
+function qty(n,d){let x=cart.find(i=>i.name===n);if(x)x.qty+=d;cart=cart.filter(i=>i.qty>0);updateCart();openCart();}
+function closeCart(){document.getElementById("cartModal").classList.remove("show");}
+renderProducts();
 </script>
 </body>
 </html>
