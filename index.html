@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinjamur Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#202b38}
+header{background:#123d32;color:white;padding:22px 16px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+main{padding:16px;max-width:900px;margin:auto}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin:10px 0}
+h2{font-size:19px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0}
+.categories button{white-space:nowrap;border:0;background:white;padding:12px;border-radius:10px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:white;padding:14px;border-radius:13px;box-shadow:0 2px 8px #ddd}
+.product .emoji{font-size:35px}
+.product h3{font-size:16px;margin:8px 0}
+.price{font-weight:bold;color:#13734b}
+button{cursor:pointer}
+.add,.primary{background:#146b4d;color:white;border:0;border-radius:8px;padding:11px;width:100%;margin-top:8px}
+section{margin:22px 0}
+.panel{background:white;padding:16px;border-radius:13px}
+footer{text-align:center;padding:25px;color:#667}
+</style>
+</head>
+<body>
+<header>
+<h1>🏪 VINJAMUR MARKETPLACE</h1>
+<p>మీ ఊరు… మీ షాపులు… మీ చేతుల్లో!</p>
+<p>📍 Vinjamur, Nellore, Andhra Pradesh</p>
+</header>
+<main>
+<section>
+<h2>What do you need today?</h2>
+<input id="search" placeholder="🔍 Search shops and products..." oninput="render()">
+<div class="categories" id="categories"></div>
+</section>
+<section>
+<h2>Popular products</h2>
+<div class="products" id="products"></div>
+</section>
+<section class="panel">
+<h2>🛒 Your Cart: <span id="count">0</span></h2>
+<div id="cart">Your cart is empty.</div>
+<button class="primary" onclick="checkout()">Continue to order</button>
+</section>
+<section class="panel">
+<h2>🏬 Own a shop in Vinjamur?</h2>
+<p>Register your shop and reach more customers.</p>
+<input id="shop" placeholder="Shop name">
+<input id="owner" placeholder="Owner name">
+<input id="phone" placeholder="Mobile number">
+<input id="type" placeholder="Shop category">
+<button class="primary" onclick="apply()">Submit shop application</button>
+<p id="message"></p>
+</section>
+<section>
+<h2>How it works</h2>
+<div class="panel">
+<p>1. Browse local shops and products.</p>
+<p>2. Choose what you need.</p>
+<p>3. Place your order.</p>
+<p>4. Our delivery team brings it to you.</p>
+<p>5. Shop owners join after admin approval.</p>
+</div>
+</section>
+</main>
+<footer>VINJAMUR MARKETPLACE<br>Supporting local businesses ❤️</footer>
+<script>
+const items=[
+["🍛","Andhra Veg Meals",100,"Food"],
+["🍗","Chicken Biryani",130,"Food"],
+["🥬","Fresh Vegetables",40,"Vegetables"],
+["🍎","Fresh Fruits",60,"Fruits"],
+["🐔","Chicken",180,"Meat"],
+["🐟","Fresh Fish",150,"Fish"],
+["🛒","Daily Groceries",50,"Grocery"],
+["📱","Mobile Accessories",99,"Mobile"],
+["🍰","Bakery Items",40,"Bakery"],
+["🥤","Juice & Drinks",30,"Drinks"],
+["👕","Fashion & Clothes",199,"Fashion"],
+["🔧","Home Services",0,"Services"]
+];
+let category="All",cart=[];
+const cats=["All","Food","Grocery","Vegetables","Fruits","Meat","Fish","Mobile","Bakery","Drinks","Fashion","Services"];
+document.getElementById("categories").innerHTML=cats.map(c=>`<button onclick="category='${c}';render()">${c}</button>`).join("");
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=items.filter(x=>(category==="All"||x[3]===category)&&(x[1].toLowerCase().includes(q)||x[3].toLowerCase().includes(q)));
+document.getElementById("products").innerHTML=filtered.map(x=>`
+<div class="product"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3>
+<p class="price">${x[2]===0?"Contact for price":"₹"+x[2]}</p>
+<button class="add" onclick="add('${x[1]}',${x[2]})">Add to cart</button></div>`).join("")||"No products found.";
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cart").innerHTML=cart.length?cart.map(x=>`<p>${x.name} — ₹${x.price}</p>`).join(""):"Your cart is empty.";
+}
+function add(name,price){cart.push({name,price});render()}
+function checkout(){alert("This is a demo website. Real order processing will be connected in the next stage.")}
+function apply(){
+let s=document.getElementById("shop").value;
+let o=document.getElementById("owner").value;
+let p=document.getElementById("phone").value;
+let t=document.getElementById("type").value;
+if(!s||!o||!p||!t){alert("Please fill all fields");return}
+document.getElementById("message").textContent="Demo application prepared. Online submission will be enabled after backend setup.";
+}
+render();
+</script>
+</body>
+</html>
