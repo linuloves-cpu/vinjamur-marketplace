@@ -62,7 +62,9 @@ footer{text-align:center;padding:25px;color:#667}
 <section class="panel">
 <h2>🛒 Your Cart: <span id="count">0</span></h2>
 <div id="cart">Your cart is empty.</div>
-<p id="total"><b>Total: ₹0</b></p>
+<p id="subtotal">Item subtotal: ₹0</p>
+<p id="delivery">Delivery charge: ₹49</p>
+<p id="total"><b>Grand total: ₹49</b></p>
 <button class="primary" onclick="whatsappOrder()">Order on WhatsApp</button>
 <button class="primary" onclick="websiteCheckout()">Website Checkout</button>
 <p class="small">Website checkout is a demo; real online order processing will be connected after backend setup.</p>
@@ -118,6 +120,10 @@ const shopCategories = [
 ];
 
 const items = [
+ ["🫓","2 Chapati",50,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
+ ["🍗","Chicken Curry",50,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
+ ["🍗","Chicken Biryani",150,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
+ ["🍛","Meals",100,"Restaurants & Hotels","Lavanya's Kitchen · Vinjamur"],
  ["🍛","Andhra Veg Meals",100,"Restaurants & Hotels","Demo listing — awaiting approved shop"],
  ["🍗","Chicken Biryani",130,"Restaurants & Hotels","Demo listing — awaiting approved shop"],
  ["🥘","Idli / Dosa",40,"Tiffin Centres","Demo listing — awaiting approved shop"],
@@ -146,11 +152,18 @@ document.getElementById("categories").innerHTML =
     `<button class="${c==="All"?"active":""}" onclick="chooseCategory('${c}',this)">${c}</button>`
   ).join("");
 
-document.getElementById("shops").innerHTML = shopCategories.map(c => `
+document.getElementById("shops").innerHTML = `
+  <div class="shop">
+    <div class="emoji">🍲</div>
+    <h3>Lavanya's Kitchen</h3>
+    <p class="small">Homemade Food · Vinjamur</p>
+    <p class="small">⭐ Not rated yet · Customer ratings will appear after verified reviews.</p>
+    <button class="add" onclick="chooseByName('Restaurants & Hotels')">View menu</button>
+  </div>` + shopCategories.map(c => `
   <div class="shop">
     <div class="emoji">${c[0]}</div>
     <h3>${c[1]}</h3>
-    <p class="small">Shop profiles will appear here after owners register and admin approves them.</p>
+    <p class="small">More shop profiles will appear here after owners register and admin approves them.</p>
     <button class="add" onclick="chooseByName('${c[1]}')">View category</button>
   </div>`).join("");
 
@@ -192,20 +205,26 @@ function changeQty(name,delta){
 function removeItem(name){cart=cart.filter(x=>x.name!==name);renderCart();}
 function renderCart(){
   const count=cart.reduce((s,x)=>s+x.qty,0);
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const deliveryCharge=cart.length ? 49 : 0;
+  const total=subtotal+deliveryCharge;
   document.getElementById("count").textContent=count;
   document.getElementById("cart").innerHTML=cart.length?cart.map(x=>`
     <div class="cart-row">
       <div><b>${x.name}</b><br><span class="small">₹${x.price} × ${x.qty} = ₹${x.price*x.qty}</span></div>
       <div class="qty"><button onclick="changeQty('${x.name}',-1)">−</button><b>${x.qty}</b><button onclick="changeQty('${x.name}',1)">+</button><button class="remove" onclick="removeItem('${x.name}')">Remove</button></div>
     </div>`).join(""):"Your cart is empty.";
-  document.getElementById("total").innerHTML="<b>Total: ₹"+total+"</b>";
+  document.getElementById("subtotal").textContent="Item subtotal: ₹"+subtotal;
+  document.getElementById("delivery").textContent="Delivery charge: ₹"+deliveryCharge;
+  document.getElementById("total").innerHTML="<b>Grand total: ₹"+total+"</b>";
 }
 function whatsappOrder(){
   if(!cart.length){alert("Your cart is empty!");return;}
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const deliveryCharge=49;
+  const total=subtotal+deliveryCharge;
   const details=cart.map(x=>`${x.name} × ${x.qty} — ₹${x.price*x.qty}`).join("\n");
-  const msg=`Hello Vinjamur Marketplace!\nMy order:\n${details}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
+  const msg=`Hello Vinjamur Marketplace!\nMy order:\n${details}\nItem subtotal: ₹${subtotal}\nDelivery charge: ₹${deliveryCharge}\nGrand total: ₹${total}\nPlease confirm availability and delivery.`;
   window.open("https://wa.me/919652639028?text="+encodeURIComponent(msg),"_blank");
 }
 function websiteCheckout(){
