@@ -1,4 +1,30 @@
+function whatsappOrder(){
+  if(!cart.length){
+    alert("Your cart is empty!");
+    return;
+  }
 
+  const total = cart.reduce((sum,item)=>sum+item.price,0);
+  const details = cart.map(item =>
+    item.name + " - Rs." + item.price
+  ).join("\n");
+
+  const message =
+    "Hello Vinjamur Marketplace!\n" +
+    "My order:\n" + details +
+    "\nTotal: Rs." + total +
+    "\nPlease confirm my order.";
+
+  window.open(
+    "https://wa.me/919652639028?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function websiteCheckout(){
+  alert("Website checkout will be activated after database setup.");
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
