@@ -3,199 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102f29">
-<title>Vinjamur — Your Local Marketplace</title>
+<meta name="theme-color" content="#123b32">
+<title>VINJAMUR Marketplace | Vinjamur</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
-:root{
- --forest:#123b32;--forest2:#1b5948;--mint:#e7f2eb;--cream:#faf8f2;
- --gold:#d6a84f;--ink:#1d2925;--muted:#7b8780;--line:#e9ece7;
- --white:#fff;--shadow:0 10px 30px rgba(18,59,50,.09);--radius:20px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#f2f5f1;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:520px;min-height:100vh;margin:auto;background:var(--cream);position:relative;box-shadow:0 0 50px #142e2410;padding-bottom:92px}
-.top{background:var(--forest);color:white;padding:20px 20px 25px;border-radius:0 0 27px 27px}
-.topline{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{height:42px;width:42px;border-radius:14px;background:#f1d99f;color:var(--forest);display:grid;place-items:center;font-size:22px}
-.brandname{font-weight:800;letter-spacing:.5px;font-size:17px}
-.tagline{font-size:10px;color:#c5d9ce;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
-.location{display:flex;align-items:center;gap:5px;font-size:12px;color:#d9e8df;background:#ffffff14;padding:8px 10px;border-radius:30px}
-.welcome{margin-top:25px}
-.welcome .eyebrow{font-size:11px;color:#e7c778;text-transform:uppercase;letter-spacing:2px;font-weight:700}
-.welcome h1{font-family:'Playfair Display',Georgia,serif;font-size:29px;line-height:1.15;margin:8px 0 7px;max-width:330px}
-.welcome p{margin:0;color:#d2e0d8;font-size:13px}
-.searchbox{display:flex;align-items:center;gap:10px;background:white;border-radius:15px;padding:0 14px;margin-top:20px;box-shadow:0 8px 24px #061d171f}
-.searchbox input{border:0;outline:0;width:100%;padding:15px 0;color:var(--ink);font-size:14px;background:transparent}
-.searchbox svg{color:#687b70;flex:none}
-.content{padding:21px 17px}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:3px 2px 13px}
-.sectionhead h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.3px}
-.sectionhead span{font-size:11px;color:var(--forest2);font-weight:700}
-.categorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
-.cat{border:0;background:transparent;padding:0;text-align:center;color:var(--ink)}
-.caticon{height:57px;width:57px;border-radius:19px;background:white;box-shadow:0 4px 14px #1b49300c;display:grid;place-items:center;margin:0 auto 7px;color:var(--forest2);font-size:25px;border:1px solid #edf0e9;transition:.18s}
-.cat.active .caticon,.cat:focus .caticon{background:var(--forest);color:white;transform:translateY(-2px)}
-.cat label{font-size:10px;font-weight:700;display:block;line-height:1.2}
-.promo{margin:23px 0;background:linear-gradient(120deg,#e8d4a7,#f6edda);border-radius:20px;padding:17px 17px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
-.promo:after{content:"";position:absolute;width:125px;height:125px;border-radius:50%;background:#ffffff55;right:55px;top:-70px}
-.promo small{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#765b2a;font-weight:800}
-.promo h3{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:5px 0;color:#3d3525}
-.promo p{font-size:11px;margin:0;color:#685b42}
-.promo .foodart{font-size:54px;z-index:1}
-.shoplist{display:flex;gap:12px;overflow-x:auto;padding:1px 1px 9px;scrollbar-width:none}
-.shoplist::-webkit-scrollbar{display:none}
-.shopcard{min-width:220px;background:white;border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 5px 16px #193c2c08}
-.shoprow{display:flex;align-items:center;gap:11px}
-.shopavatar{height:52px;width:52px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:27px}
-.shopcard h3{font-size:13px;margin:0 0 4px}
-.shopmeta{font-size:10px;color:var(--muted)}
-.rating{color:#a8791e;font-size:11px;font-weight:800;margin-top:6px}
-.shopfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #f0f1ed;font-size:10px;color:var(--muted)}
-.pill{background:#e8f3ec;color:#216044;border-radius:30px;padding:5px 8px;font-weight:700}
-.productgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border:1px solid var(--line);border-radius:17px;padding:11px;box-shadow:0 5px 15px #193c2c07}
-.productpic{height:112px;border-radius:13px;background:linear-gradient(145deg,#f5eee1,#e6f0e8);display:grid;place-items:center;font-size:49px;position:relative}
-.productpic .heart{position:absolute;right:8px;top:8px;border:0;background:#ffffffd9;border-radius:50%;width:27px;height:27px;color:#a36b63}
-.product h3{font-size:13px;margin:10px 0 3px}
-.product .shopname{font-size:10px;color:var(--muted)}
-.productbottom{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
-.price{font-size:15px;font-weight:800;color:var(--forest)}
-.add{height:31px;width:34px;border:0;border-radius:10px;background:var(--forest);color:white;font-size:20px;line-height:1}
-.ratingline{font-size:10px;color:#9a762c;margin-top:5px}
-.empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:20px;text-align:center;background:white;border-radius:15px}
-.info{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:22px}
-.info h3{font-size:14px;margin:0 0 8px}
-.info p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
-.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
-.navbtn{border:0;background:transparent;color:#87918b;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:700;min-width:58px}
-.navbtn.active{color:var(--forest)}
-.navbtn svg{width:20px;height:20px}
-.cartbadge{background:#d6a84f;color:#1d2925;border-radius:20px;padding:1px 5px;font-size:9px;margin-left:3px}
-.modalback{display:none;position:fixed;inset:0;background:#071b16a6;z-index:10;align-items:end;justify-content:center}
-.modalback.show{display:flex}
-.modal{background:var(--cream);width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px}
-.modalhead{display:flex;justify-content:space-between;align-items:center}
-.modalhead h2{font-size:19px;margin:0}
-.close{border:0;background:#e9eee8;border-radius:50%;height:32px;width:32px;font-size:18px}
-.cartline{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{border:0;background:#e8eee8;border-radius:7px;padding:5px 9px}
-.totalrow{display:flex;justify-content:space-between;margin:10px 0;font-size:13px}
-.grand{font-size:17px;font-weight:800;color:var(--forest);border-top:1px solid var(--line);padding-top:12px}
-.checkoutbtn{width:100%;border:0;background:var(--forest);color:white;padding:15px;border-radius:13px;font-weight:800;margin-top:12px}
-@media(min-width:520px){.bottomnav{border-radius:18px 18px 0 0}}
+:root{--forest:#123b32;--forest2:#1c5948;--mint:#e8f1e9;--cream:#f8f7f2;--gold:#e3bd72;--ink:#172b25;--muted:#77817b;--line:#e9e9e2;--white:#fff;--shadow:0 8px 28px #153c2d0d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:88px}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto}
+header{background:var(--forest);color:#fff;padding:17px 17px 23px;border-radius:0 0 28px 28px}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:46px;height:46px;border-radius:15px;background:var(--gold);color:var(--forest);display:grid;place-items:center;font-size:24px;font-weight:900}.brand-name{font-weight:850;letter-spacing:.6px;font-size:17px}.brand-sub{font-size:10px;letter-spacing:2px;color:#c7d9d0;margin-top:3px}.header-actions{display:flex;gap:8px;align-items:center}.pill-btn{border:1px solid #ffffff35;background:#ffffff13;color:#fff;border-radius:13px;padding:10px 12px;font-size:12px}.hero{padding:30px 2px 3px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2.5px}.hero h1{font-family:Georgia,serif;font-size:clamp(32px,8vw,52px);line-height:1.06;margin:13px 0 10px;letter-spacing:-1.2px}.hero p{color:#d0ded7;margin:0 0 20px;font-size:14px}.search-wrap{position:relative}.search-wrap span{position:absolute;left:16px;top:13px;color:#748078;font-size:19px}.search{width:100%;border:0;border-radius:16px;padding:16px 16px 16px 46px;background:#fff;color:var(--ink);outline:none;font-size:14px;box-shadow:var(--shadow)}
+main{padding:0 15px 25px}.section{margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h2{font-size:18px;margin:0}.subtle{font-size:11px;color:var(--muted)}.link-btn{border:0;background:transparent;color:var(--forest2);font-size:12px;font-weight:800}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 9px}.cat{border:0;background:transparent;padding:0;color:var(--ink);text-align:center;min-width:0}.cat-icon{height:73px;background:#fff;border:1px solid #efefe9;border-radius:23px;display:grid;place-items:center;font-size:30px;box-shadow:0 5px 18px #183e2b08}.cat-name{display:block;font-size:11px;font-weight:750;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cat.active .cat-icon{outline:2px solid var(--forest2);background:var(--mint)}
+.promo{margin-top:25px;padding:21px;border-radius:23px;background:linear-gradient(115deg,#f1dfb7,#f8efd9);position:relative;overflow:hidden}.promo:after{content:"🛍️";position:absolute;right:20px;bottom:10px;font-size:53px;transform:rotate(-8deg)}.promo small{font-size:10px;letter-spacing:2px;font-weight:800;color:#77633e}.promo h2{font-family:Georgia,serif;font-size:26px;line-height:1.12;margin:9px 0 6px;max-width:70%}.promo p{font-size:12px;color:#766a50;margin:0}
+.shop-grid,.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shop-card,.product-card,.panel{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.shop-card{padding:14px;text-align:left;color:inherit;width:100%;border:1px solid var(--line)}.shop-top{display:flex;align-items:center;gap:10px}.shop-icon{width:48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:25px;flex:none}.shop-card h3{font-size:13px;margin:0 0 4px}.shop-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.4}.shop-meta{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}.status{color:#8b713a;font-weight:700}
+.product-card{padding:12px;min-width:0}.product-art{height:100px;background:#f1f3eb;border-radius:14px;display:grid;place-items:center;font-size:43px;position:relative}.product-card h3{font-size:12px;margin:10px 0 4px}.product-desc{font-size:10px;color:var(--muted);min-height:14px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}.price{font-weight:850;color:var(--forest);font-size:15px}.qty-btn{background:var(--forest);color:white;border:0;border-radius:11px;width:35px;height:35px;font-size:19px;font-weight:700}.qty-control{display:flex;align-items:center;gap:9px;font-weight:800}.qty-control button{width:29px;height:29px;border:0;border-radius:9px;background:var(--mint);color:var(--forest);font-weight:900}
+.page{display:none}.page.active{display:block}.back{border:0;background:var(--mint);color:var(--forest);padding:10px 13px;border-radius:11px;font-weight:750;margin:18px 0 12px}.shop-banner{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;display:flex;align-items:center;gap:13px;margin-bottom:18px}.shop-banner .shop-icon{width:58px;height:58px;font-size:30px}.shop-banner h2{font-size:18px;margin:0 0 4px}.shop-banner p{font-size:11px;color:var(--muted);margin:0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom-nav button{border:0;background:transparent;color:#87918b;font-size:10px;font-weight:700;min-width:60px}.bottom-nav .nav-ico{display:block;font-size:21px;margin-bottom:3px}.bottom-nav button.active{color:var(--forest)}
+.fab-count{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:20px;background:var(--gold);color:var(--forest);font-size:9px;margin-left:3px}
+.overlay{display:none;position:fixed;inset:0;background:#0b211bd9;z-index:20;align-items:flex-end;justify-content:center}.overlay.open{display:flex}.drawer{width:100%;max-width:650px;max-height:92vh;overflow:auto;background:var(--cream);border-radius:25px 25px 0 0;padding:19px 16px calc(22px + env(safe-area-inset-bottom))}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.drawer-head h2{font-size:20px;margin:0}.close{border:0;background:#e9eee8;border-radius:50%;width:36px;height:36px;font-size:21px;color:var(--forest)}
+.field{margin:11px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #e1e4dc;border-radius:12px;padding:13px;background:#fff;color:var(--ink);outline-color:var(--forest2);font-size:13px}.field textarea{min-height:75px;resize:vertical}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.address-choice,.pay-choice{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:8px 0;cursor:pointer}.address-choice.selected,.pay-choice.selected{border:2px solid var(--forest2);background:#f0f6f0}.choice-icon{font-size:22px}.choice-copy{flex:1}.choice-copy b{display:block;font-size:12px}.choice-copy small{font-size:10px;color:var(--muted)}.choice-radio{accent-color:var(--forest2)}
+.primary{width:100%;border:0;border-radius:14px;background:var(--forest);color:#fff;padding:15px;font-weight:850;font-size:14px;margin-top:12px}.secondary{border:1px solid var(--forest2);background:#fff;color:var(--forest);border-radius:12px;padding:11px 13px;font-weight:750;font-size:12px}.summary-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:12px}.summary-total{border-top:1px solid var(--line);margin-top:7px;padding-top:13px;font-size:16px;font-weight:900}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}.cart-row h4{font-size:12px;margin:0 0 4px}.cart-row small{color:var(--muted);font-size:10px}.empty{background:#fff;border:1px dashed #d9ded5;border-radius:16px;padding:25px;text-align:center;color:var(--muted);font-size:13px}.notice{background:#fff5df;border:1px solid #f1dfb7;color:#705a2e;padding:11px;border-radius:12px;font-size:11px;line-height:1.5;margin:10px 0}.success-card{text-align:center;background:#fff;border-radius:20px;padding:25px}.success-icon{font-size:48px}.success-card h2{margin:10px 0}.success-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.lang-telugu{font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif}
+@media(min-width:650px){header{padding:22px 28px 28px}main{padding-left:25px;padding-right:25px}.category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.shop-grid,.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overlay{align-items:center}.drawer{border-radius:24px;max-height:88vh}.hero{padding-top:35px}}
+@media(max-width:360px){.category-grid{gap:10px 5px}.cat-icon{height:63px}.cat-name{font-size:10px}.two-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
- <header class="top">
-  <div class="topline">
-   <div class="brand"><div class="logo">✦</div><div><div class="brandname">VINJAMUR</div><div class="tagline">LOCAL MARKETPLACE</div></div></div>
-   <div class="location">⌖ <span>Vinjamur</span> ▾</div>
+<header>
+  <div class="header-row">
+    <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">VINJAMUR</div><div class="brand-sub">LOCAL MARKETPLACE</div></div></div>
+    <div class="header-actions"><button class="pill-btn" id="langBtn" onclick="toggleLanguage()">తెలుగు</button><button class="pill-btn" onclick="openCart()">🛒 <span id="headerCount">0</span></button></div>
   </div>
-  <div class="welcome">
-   <div class="eyebrow">Your town. Your stores.</div>
-   <h1>Everything local,<br>all in one place.</h1>
-   <p>Discover shops, food & daily essentials near you.</p>
+  <div class="hero"><div class="eyebrow" data-en="YOUR TOWN. YOUR STORES." data-te="మన ఊరు. మన దుకాణాలు.">YOUR TOWN. YOUR STORES.</div><h1 data-en="Everything local,<br>all in one place." data-te="మన ఊరిలోని అన్నీ,<br>ఒకే చోట.">Everything local,<br>all in one place.</h1><p data-en="Discover shops, food & daily essentials near you." data-te="మీకు కావలసిన షాపులు, ఆహారం, నిత్యావసరాలు ఇక్కడే.">Discover shops, food & daily essentials near you.</p>
+    <div class="search-wrap"><span>⌕</span><input class="search" id="searchInput" placeholder="Search shops, food and products..." oninput="renderHome()"></div>
   </div>
-  <div class="searchbox">
-   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-   <input id="search" placeholder="Search shops, food and products..." oninput="renderProducts()">
-   <span style="font-size:18px">☷</span>
-  </div>
- </header>
-
- <main class="content">
-  <section>
-   <div class="sectionhead"><h2>Explore categories</h2><span>VIEW ALL ↗</span></div>
-   <div class="categorygrid" id="categories"></div>
+</header>
+<main>
+  <section id="homePage" class="page active">
+    <div class="section"><div class="section-head"><h2 data-en="Explore categories" data-te="వర్గాలను చూడండి">Explore categories</h2><button class="link-btn" onclick="showPage('categoriesPage')" data-en="VIEW ALL ↗" data-te="అన్నీ చూడండి ↗">VIEW ALL ↗</button></div><div class="category-grid" id="homeCategories"></div></div>
+    <div class="promo"><small data-en="FRESH FROM YOUR NEIGHBOURHOOD" data-te="మీ ఊరి దుకాణాల నుంచి">FRESH FROM YOUR NEIGHBOURHOOD</small><h2 data-en="Local shopping,<br>made simple." data-te="స్థానిక షాపింగ్,<br>ఇప్పుడు సులభం.">Local shopping,<br>made simple.</h2><p data-en="One place for your everyday needs." data-te="మీ రోజువారీ అవసరాలకు ఒకే వేదిక.">One place for your everyday needs.</p></div>
+    <div class="section"><div class="section-head"><h2 data-en="Featured local shops" data-te="ముఖ్యమైన స్థానిక షాపులు">Featured local shops</h2><button class="link-btn" onclick="showPage('shopsPage')" data-en="MORE ↗" data-te="మరిన్ని ↗">MORE ↗</button></div><div class="shop-grid" id="featuredShops"></div></div>
+    <div class="section"><div class="section-head"><h2 data-en="Popular products" data-te="ప్రసిద్ధ ఉత్పత్తులు">Popular products</h2><span class="subtle" data-en="Sample catalogue" data-te="నమూనా జాబితా">Sample catalogue</span></div><div class="product-grid" id="popularProducts"></div></div>
   </section>
-
-  <div class="promo">
-   <div><small>Fresh from your neighbourhood</small><h3>Local shopping,<br>made simple.</h3><p>One place for your everyday needs.</p></div>
-   <div class="foodart">🛍️</div>
-  </div>
-
-  <section>
-   <div class="sectionhead"><h2>Featured local shops</h2><span>MORE ↗</span></div>
-   <div class="shoplist" id="shops"></div>
-  </section>
-
-  <section style="margin-top:22px">
-   <div class="sectionhead"><h2 id="productTitle">Popular near you</h2><span>HANDPICKED</span></div>
-   <div class="productgrid" id="products"></div>
-  </section>
-
-  <div class="info">
-   <h3>🚚 Delivery across Vinjamur</h3>
-   <p>Delivery charge: ₹49 per order. Shop availability and final order details will be confirmed before dispatch.</p>
-  </div>
- </main>
-
- <nav class="bottomnav">
-  <button class="navbtn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button class="navbtn" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</button>
-  <button class="navbtn" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.8h8.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>Cart <span id="cartcount" class="cartbadge">0</span></button>
-  <button class="navbtn" onclick="alert('Your account feature will be connected in the next build.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
- </nav>
+  <section id="categoriesPage" class="page"><div class="section"><div class="section-head"><h2 data-en="All categories" data-te="అన్ని వర్గాలు">All categories</h2></div><div class="category-grid" id="allCategories"></div></div></section>
+  <section id="shopsPage" class="page"><button class="back" onclick="showPage('homePage')">← <span data-en="Home" data-te="హోమ్">Home</span></button><div class="section-head"><h2 data-en="Local shops" data-te="స్థానిక షాపులు">Local shops</h2></div><div class="shop-grid" id="allShops"></div></section>
+  <section id="shopPage" class="page"><button class="back" onclick="showPage('shopsPage')">← <span data-en="Back to shops" data-te="షాపులకు తిరిగి వెళ్ళండి">Back to shops</span></button><div id="shopDetail"></div></section>
+  <section id="accountPage" class="page"><div class="section"><h2 data-en="Your account" data-te="మీ ఖాతా">Your account</h2><div class="panel" style="padding:18px;margin-top:14px"><b data-en="Welcome to VINJAMUR Marketplace" data-te="VINJAMUR Marketplace కు స్వాగతం">Welcome to VINJAMUR Marketplace</b><p class="subtle" data-en="Your local shopping destination." data-te="మీ స్థానిక షాపింగ్ వేదిక.">Your local shopping destination.</p><button class="secondary" onclick="openCheckout()" data-en="Continue to checkout" data-te="చెకౌట్ కొనసాగించండి">Continue to checkout</button></div></div></section>
+</main>
 </div>
+<nav class="bottom-nav">
+<button class="active" onclick="showPage('homePage',this)"><span class="nav-ico">⌂</span><span data-en="Home" data-te="హోమ్">Home</span></button>
+<button onclick="showPage('categoriesPage',this)"><span class="nav-ico">▦</span><span data-en="Categories" data-te="వర్గాలు">Categories</span></button>
+<button onclick="openCart()"><span class="nav-ico">🛒</span><span data-en="Cart" data-te="కార్ట్">Cart</span><span class="fab-count" id="navCount">0</span></button>
+<button onclick="showPage('accountPage',this)"><span class="nav-ico">♙</span><span data-en="Account" data-te="ఖాతా">Account</span></button>
+</nav>
 
-<div class="modalback" id="cartModal" onclick="if(event.target===this)closeCart()">
- <div class="modal">
-  <div class="modalhead"><h2>Your shopping bag</h2><button class="close" onclick="closeCart()">×</button></div>
-  <div id="cartitems"></div>
-  <div class="totalrow"><span>Items subtotal</span><b id="subtotal">₹0</b></div>
-  <div class="totalrow"><span>Delivery charge</span><b id="delivery">₹0</b></div>
-  <div class="totalrow grand"><span>Total</span><b id="grandtotal">₹0</b></div>
-  <button class="checkoutbtn" onclick="alert('This is the interface prototype. Real order saving and payment will be connected after backend setup.')">Continue to checkout</button>
-  <p style="font-size:10px;color:#7b8780;line-height:1.5">Checkout is currently a visual prototype. Orders are not yet saved or submitted.</p>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeOverlay('cartOverlay')"><div class="drawer">
+ <div class="drawer-head"><h2 data-en="Your shopping cart" data-te="మీ షాపింగ్ కార్ట్">Your shopping cart</h2><button class="close" onclick="closeOverlay('cartOverlay')">×</button></div>
+ <div id="cartContents"></div><div id="cartTotals"></div><button class="primary" onclick="openCheckout()" data-en="Proceed to checkout →" data-te="చెకౌట్‌కు వెళ్లండి →">Proceed to checkout →</button>
+</div></div>
+
+<div class="overlay" id="checkoutOverlay" onclick="if(event.target===this)closeOverlay('checkoutOverlay')"><div class="drawer">
+ <div class="drawer-head"><h2 data-en="Secure checkout" data-te="చెకౌట్">Secure checkout</h2><button class="close" onclick="closeOverlay('checkoutOverlay')">×</button></div>
+ <div class="section-head"><h2 data-en="1. Customer details" data-te="1. కస్టమర్ వివరాలు">1. Customer details</h2></div>
+ <div class="field"><label data-en="Full name *" data-te="పూర్తి పేరు *">Full name *</label><input id="custName" autocomplete="name" placeholder="Your full name"></div>
+ <div class="two-col"><div class="field"><label data-en="Mobile number *" data-te="మొబైల్ నంబర్ *">Mobile number *</label><input id="custPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div><div class="field"><label data-en="Email (optional)" data-te="ఈమెయిల్ (ఐచ్ఛికం)">Email (optional)</label><input id="custEmail" type="email" placeholder="name@example.com"></div></div>
+ <div class="field"><label data-en="Alternate number (optional)" data-te="మరో నంబర్ (ఐచ్ఛికం)">Alternate number (optional)</label><input id="altPhone" inputmode="numeric" maxlength="10" placeholder="Alternate mobile number"></div>
+ <div class="section-head"><h2 data-en="2. Delivery address" data-te="2. డెలివరీ చిరునామా">2. Delivery address</h2></div>
+ <label class="address-choice selected" id="manualChoice"><input class="choice-radio" type="radio" name="addressMode" value="manual" checked onchange="setAddressMode('manual')"><span class="choice-icon">✍️</span><span class="choice-copy"><b data-en="Enter address manually" data-te="చిరునామా టైప్ చేయండి">Enter address manually</b><small data-en="Type your complete delivery address" data-te="మీ పూర్తి చిరునామా నమోదు చేయండి">Type your complete delivery address</small></span></label>
+ <label class="address-choice" id="gpsChoice"><input class="choice-radio" type="radio" name="addressMode" value="gps" onchange="setAddressMode('gps')"><span class="choice-icon">📍</span><span class="choice-copy"><b data-en="Use current location" data-te="ప్రస్తుత లొకేషన్ ఉపయోగించండి">Use current location</b><small data-en="Allow location permission on your device" data-te="మీ ఫోన్‌లో లొకేషన్ అనుమతి ఇవ్వండి">Allow location permission on your device</small></span></label>
+ <label class="address-choice" id="mapChoice"><input class="choice-radio" type="radio" name="addressMode" value="map" onchange="setAddressMode('map')"><span class="choice-icon">🗺️</span><span class="choice-copy"><b data-en="Choose on Google Maps" data-te="Google Maps లో ఎంచుకోండి">Choose on Google Maps</b><small data-en="Open map and paste the selected place link below" data-te="మ్యాప్‌లో ఎంచుకుని లింక్ ఇక్కడ పెట్టండి">Open map and paste the selected place link below</small></span></label>
+ <div id="manualFields">
+  <div class="two-col"><div class="field"><label data-en="House / door number *" data-te="ఇంటి / డోర్ నంబర్ *">House / door number *</label><input id="door" placeholder="Door number"></div><div class="field"><label data-en="Street / area *" data-te="వీధి / ప్రాంతం *">Street / area *</label><input id="street" placeholder="Street or area"></div></div>
+  <div class="two-col"><div class="field"><label data-en="Town" data-te="పట్టణం">Town</label><input id="town" value="Vinjamur"></div><div class="field"><label data-en="PIN code" data-te="పిన్ కోడ్">PIN code</label><input id="pincode" inputmode="numeric" maxlength="6" placeholder="PIN code"></div></div>
+  <div class="field"><label data-en="Landmark (optional)" data-te="గుర్తింపు స్థలం (ఐచ్ఛికం)">Landmark (optional)</label><input id="landmark" placeholder="Near school, temple, etc."></div>
  </div>
-</div>
-
-<script>
-const categories=[
- ["🍛","Food"],["🛒","Grocery"],["🥬","Vegetables"],["🍎","Fruits"],
- ["🐔","Chicken"],["🐐","Mutton"],["🐟","Fish"],["🦐","Seafood"],
- ["📱","Mobiles"],["📺","Electronics"],["🍰","Bakery"],["👕","Fashion"],
- ["💊","Medical"],["🔧","Hardware"],["🛵","Services"],["⋯","More"]
-];
-const products=[
- {name:"2 Chapati",price:50,shop:"Lavanya's Kitchen",cat:"Food",icon:"🫓",rating:"New"},
- {name:"Chicken Curry",price:50,shop:"Lavanya's Kitchen",cat:"Food",icon:"🍗",rating:"New"},
- {name:"Chicken Biryani",price:150,shop:"Lavanya's Kitchen",cat:"Food",icon:"🍛",rating:"New"},
- {name:"Meals",price:100,shop:"Lavanya's Kitchen",cat:"Food",icon:"🥘",rating:"New"},
- {name:"Fresh Vegetables",price:40,shop:"Local vegetable shops",cat:"Vegetables",icon:"🥬",rating:"Sample"},
- {name:"Daily Groceries",price:50,shop:"Local provision shops",cat:"Grocery",icon:"🛒",rating:"Sample"},
- {name:"Fresh Chicken",price:180,shop:"Chicken shops",cat:"Chicken",icon:"🐔",rating:"Sample"},
- {name:"Fresh Mutton",price:750,shop:"Mutton shops",cat:"Mutton",icon:"🥩",rating:"Sample"},
- {name:"Fresh Fish",price:150,shop:"Fish shops",cat:"Fish",icon:"🐟",rating:"Sample"},
- {name:"Prawns",price:300,shop:"Seafood shops",cat:"Seafood",icon:"🦐",rating:"Sample"},
- {name:"Mobile Accessories",price:99,shop:"Mobile shops",cat:"Mobiles",icon:"🎧",rating:"Sample"},
- {name:"Home Electronics",price:0,shop:"Electronic shops",cat:"Electronics",icon:"📺",rating:"Price on request"}
-];
-let activeCat="All",cart=[];
-const catRoot=document.getElementById("categories");
-catRoot.innerHTML=categories.map(c=>`<button class="cat" onclick="selectCat('${c[1]}',this)"><span class="caticon">${c[0]}</span><label>${c[1]}</label></button>`).join("");
-document.getElementById("shops").innerHTML=`
- <article class="shopcard"><div class="shoprow"><div class="shopavatar">🍲</div><div><h3>Lavanya's Kitchen</h3><div class="shopmeta">Homemade food · Vinjamur</div><div class="rating">☆ New shop · Not rated yet</div></div></div><div class="shopfoot"><span>4 menu items</span><span class="pill">View menu</span></div></article>
- <article class="shopcard"><div class="shoprow"><div class="shopavatar">🏪</div><div><h3>Local shops</h3><div class="shopmeta">Groceries & daily needs</div><div class="rating">Shop profiles opening soon</div></div></div><div class="shopfoot"><span>Vinjamur</span><span class="pill">Explore</span></div></article>`;
-function selectCat(cat,el){activeCat=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));el.classList.add("active");document.getElementById("productTitle").textContent=cat==="All"?"Popular near you":cat+" products";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth",block:"start"});}
-function renderProducts(){
- const q=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&(`${p.name} ${p.shop} ${p.cat}`).toLowerCase().includes(q));
- document.getElementById("products").innerHTML=list.map((p,i)=>`<article class="product"><div class="productpic">${p.icon}<button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button></div><h3>${p.name}</h3><div class="shopname">${p.shop}</div><div class="ratingline">${p.rating==="New"?"☆ Not rated yet":"☆ Sample listing"}</div><div class="productbottom"><span class="price">${p.price?`₹${p.price}`:"Ask price"}</span><button class="add" onclick="addCart(${products.indexOf(p)})">+</button></div></article>`).join("")||'<div class="empty">No products found. Try another category.</div>';
-}
-function addCart(i){const p=products[i];if(!p.price){alert("Please ask the shop for the price.");return;}let item=cart.find(x=>x.name===p.name);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();}
-function updateCart(){document.getElementById("cartcount").textContent=cart.reduce((s,x)=>s+x.qty,0);}
-function openCart(){document.getElementById("cartModal").classList.add("show");const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),fee=cart.length?49:0;document.getElementById("cartitems").innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span><b>${x.name}</b><br>${x.shop} · ₹${x.price} each</span><span class="qty"><button onclick="qty('${x.name}',-1)">−</button>${x.qty}<button onclick="qty('${x.name}',1)">+</button></span></div>`).join(""):"<p style='color:#7b8780;font-size:13px'>Your cart is empty.</p>";document.getElementById("subtotal").textContent="₹"+sub;document.getElementById("delivery").textContent="₹"+fee;document.getElementById("grandtotal").textContent="₹"+(sub+fee);}
-function qty(n,d){let x=cart.find(i=>i.name===n);if(x)x.qty+=d;cart=cart.filter(i=>i.qty>0);updateCart();openCart();}
-function closeCart(){document.getElementById("cartModal").classList.remove("show");}
-renderProducts();
-</script>
-</body>
-</html>
+ <div id="locationResult" class="notice" style="display:none"></div>
+ <div id="mapLinkArea" style="display:none"><button class="secondary" onclick="window.open('https://www.google.com/maps/search/?api=1&query=Vinjamur%2C+Andhra+Pradesh','_blank')">Open Google Maps ↗</button><div class="field"><label data-en="Paste Google Maps link or place details *" data-te="Google Maps లింక్ లేదా స్థలం వివరాలు *">Paste Google Maps link or place details *</label><textarea id="mapLink" placeholder="Paste the copied Google Maps link or location details"></textarea></div></div>
+ <div class="field"><label data-en="Delivery instructions (optional)" data-te="డెలివరీ సూచనలు (ఐచ్ఛికం)">Delivery instructions (optional)</label><textarea id="instructions" placeholder="Gate, floor, call before arrival..."></textarea></div>
+ <div class="section-head"><h2 data-en="3. Payment method" data-te="3. చెల్లింపు విధానం">3. Payment method</h2></div>
+ <label class="pay-choice selected" id="codChoice"><input type="radio" name="payment" value="COD" checked onchange="setPayment('COD')"><span class="choice-icon">💵</span><span class="choice-copy"><b>Cash on Delivery</b><small data-en="Pay cash when your order arrives" data-te="ఆర్డర్ వచ్చినప్పుడు నగదు చెల్లించండి">Pay cash when your order arrives</small></span></label>
+ <label class="pay-choice" id="upiChoice"><input type="radio" name="payment" value="UPI" onchange="setPayment('UPI')"><span class="choice-icon">📲</span><span class="choice-copy"><b>UPI Online</b><small data-en="Online UPI payment through payment gateway" data-te="పేమెంట్ గేట్‌వే ద్వారా UPI చెల్లింపు">Online UPI payment through payment gateway</small></span></label>
+ <label class="pay-choice" id="qrChoice"><input type="radio" name="payment" value="QR" onchange="setPayment('QR')"><span class="choice-icon">▦</span><span class="choice-copy"><b data-en="UPI QR Code" data-te="UPI QR కోడ్">UPI QR Code</b><small data-en="Scan a verified merchant QR code" data-te="ధృవీకరించిన వ్యాపారి QR కోడ్ స్కాన్ చేయండి">Scan a verified merchant QR code</small></span>
