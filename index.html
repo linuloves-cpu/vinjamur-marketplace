@@ -24,7 +24,17 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px s
 .overlay{display:none;position:fixed;inset:0;background:#0b211bd9;z-index:10;align-items:flex-end;justify-content:center}.overlay.open{display:flex}.drawer{width:100%;max-width:650px;max-height:94vh;overflow:auto;background:var(--cream);border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}.dhead{display:flex;justify-content:space-between;align-items:center}.dhead h2{font-size:20px}.close{border:0;border-radius:50%;height:35px;width:35px;font-size:20px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px;background:white;border-radius:12px;margin:8px 0;font-size:12px}.field{margin:11px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid #dfe4dc;border-radius:11px;padding:12px;background:white;font-size:13px}.field textarea{min-height:65px}.choice{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0;font-size:12px}.choice input{accent-color:var(--green)}.primary{width:100%;padding:14px;margin-top:12px}.notice{background:#fff5df;border:1px solid #f1dfb7;color:#705a2e;padding:11px;border-radius:11px;font-size:11px;line-height:1.5}
 @media(min-width:650px){main{padding-left:25px;padding-right:25px}.cats{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.overlay{align-items:center}.drawer{border-radius:22px;max-height:88vh}}
 @media(max-width:370px){.brand{gap:7px}.mark{width:40px;height:40px}.brand b{font-size:24px}.brand small{font-size:8px;letter-spacing:1.4px}.head-actions button{padding:7px;font-size:10px}}
-</style>
+.cat .ico{
+height:90px;
+overflow:hidden;
+border-radius:16px;
+}
+.cat .ico img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}</style>
 </head>
 <body><div class="wrap">
 <header>
@@ -101,7 +111,28 @@ const te={Food:"ఆహారం",Grocery:"కిరాణా",Vegetables:"కూ
 function T(s){return lang==="te"?(te[s]||s):s}
 function show(id,btn){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");window.scrollTo(0,0)}
 function toggleLang(){lang=lang==="en"?"te":"en";$("lang").textContent=lang==="en"?"తెలుగు":"English";document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);$("search").placeholder=lang==="te"?"షాపులు, ఆహారం మరియు ఉత్పత్తుల కోసం వెతకండి...":"Search shops, food and products...";renderHome();if(currentShop)openShop(currentShop.name);renderCart()}
-function catMarkup(){return categories.map(([n,i])=>`<button class="cat ${selectedCat===n?"active":""}" onclick="selectCat('${n}')"><span class="ico">${i}</span><b>${T(n)}</b></button>`).join("")}
+function catMarkup(){
+const pics={
+"Food":"food.jpg",
+"Grocery":"grocery.jpg",
+"Vegetables":"vegetables.jpg",
+"Fruits":"fruits.jpg",
+"Chicken":"chicken.jpg",
+"Mutton":"mutton.jpg",
+"Fish & Seafood":"fish.jpg",
+"Mobiles":"mobiles.jpg",
+"Electronics":"electronics.jpg",
+"Bakery & Sweets":"bakery.jpg",
+"Medical":"medical.jpg",
+"Fashion":"fashion.jpg",
+"Footwear":"fashion.jpg",
+"Hardware":"hardware.jpg",
+"Home Needs":"grocery.jpg",
+"Stationery":"more.jpg",
+"Services":"services.jpg"
+};
+return categories.map(([n,i])=>'<button class="cat '+(selectedCat===n?'active':'')+'" onclick="selectCat(\''+n+'\')"><span class="ico">'+(pics[n]?'<img src="'+pics[n]+'" alt="'+n+'" loading="lazy">':i)+'</span><b>'+T(n)+'</b></button>').join("");
+}
 function safe(s){return s.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
 function shopMarkup(s){return `<button class="card shop" onclick="openShop('${safe(s.name)}')"><span class="shopico">${s.icon}</span><h3>${s.name}</h3><div class="muted">${s.desc}</div><span class="tag">${T(s.cat)}</span></button>`}
 function renderHome(){const q=$("search").value.trim().toLowerCase();const list=shops.filter(s=>(selectedCat==="All"||s.cat===selectedCat)&&(!q||s.name.toLowerCase().includes(q)||s.cat.toLowerCase().includes(q)||(s.products||[]).some(p=>p[0].toLowerCase().includes(q))));$("homeCats").innerHTML=catMarkup();$("allCats").innerHTML=catMarkup();$("featured").innerHTML=list.slice(0,4).map(shopMarkup).join("")||'<div class="empty">No matching shops listed yet.</div>';$("allShops").innerHTML=list.map(shopMarkup).join("")||'<div class="empty">No shops listed in this category yet.</div>';$("shopsTitle").textContent=selectedCat==="All"?"Local shops":T(selectedCat)+" shops";const products=shops.flatMap(s=>(s.products||[]).filter(p=>p[1]!==null).map(p=>({shop:s.name,p})));$("popular").innerHTML=products.map(x=>productMarkup(x.shop,x.p)).join("")||'<div class="empty">Verified product prices will appear here.</div>';const sr=$("searchResults");if(q){const matches=shops.filter(s=>s.name.toLowerCase().includes(q)||s.cat.toLowerCase().includes(q)||(s.products||[]).some(p=>p[0].toLowerCase().includes(q)));sr.innerHTML=matches.length?matches.slice(0,12).map(s=>`<button onclick="openShop('${safe(s.name)}')"><span style="font-size:23px">${s.icon}</span><span><b>${s.name}</b><small class="muted">${T(s.cat)} · Tap to view shop</small></span></button>`).join(""):'<div class="muted" style="padding:12px">No matching shops or products found.</div>';sr.classList.add("show")}else{sr.innerHTML="";sr.classList.remove("show")}}
