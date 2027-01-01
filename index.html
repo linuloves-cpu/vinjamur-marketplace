@@ -62,13 +62,37 @@ main{
 }</style>
 </head>
 <body><div class="wrap">
-<header>
- <div class="head">
-  <div class="brand"><div class="mark">✦</div><div><b>VINJAMUR</b><small>LOCAL MARKETPLACE</small></div></div>
-  <div class="head-actions"><button id="lang" onclick="toggleLang()">తెలుగు</button><button onclick="openCart()">🛒 <b id="countTop">0</b></button></div>
- </div>
- <div class="hero"><div class="eyebrow" data-en="YOUR TOWN. YOUR STORES." data-te="మన ఊరు. మన దుకాణాలు.">YOUR TOWN. YOUR STORES.</div><h1 id="heroTitle" data-en="Everything local,<br>all in one place." data-te="మన ఊరిలోని అన్నీ,<br>ఒకే చోట.">Everything local,<br>all in one place.</h1><p data-en="Discover shops, food & daily essentials near you." data-te="షాపులు, ఆహారం మరియు నిత్యావసరాలు ఒకే చోట.">Discover shops, food & daily essentials near you.</p><input class="search" id="search" placeholder="Search shops, food and products..." oninput="renderHome()"><div id="searchResults" class="searchresults"></div>
- </div>
+
+<header class="site-header">
+  <div class="brand-banner">
+    <img src="vinjamur-marketplace-banner.jpg"
+         alt="VINJAMUR MARKETPLACE">
+    <div class="head-actions">
+      <button id="lang" onclick="toggleLang()">తెలుగు</button>
+      <button onclick="openCart()">🛒 <b id="countTop">0</b></button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow"
+      data-en="YOUR TOWN. YOUR STORES."
+      data-te="మన ఊరు. మన దుకాణాలు.">
+      YOUR TOWN. YOUR STORES.
+    </div>
+    <h1 id="heroTitle"
+      data-en="Everything local,<br>all in one place."
+      data-te="మన ఊరిలోని అన్నీ,<br>ఒకే చోట.">
+      Everything local,<br>all in one place.
+    </h1>
+    <p data-en="Discover shops, food & daily essentials near you."
+       data-te="షాపులు, ఆహారం మరియు నిత్యావసరాలు ఒకే చోట.">
+      Discover shops, food & daily essentials near you.
+    </p>
+    <input class="search" id="search"
+      placeholder="Search shops, food and products..."
+      oninput="renderHome()">
+    <div id="searchResults" class="searchresults"></div>
+  </div>
 </header>
 <main>
 <section id="home" class="page active">
